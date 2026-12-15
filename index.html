@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pranav Rowthri - Resume Portfolio</title>
+<style>
+  :root {
+    --bg: #f3f1ec;
+    --ink: #13132a;
+    --muted: #6a6a78;
+    --card: #ffffff;
+    --line: #e2ded6;
+    --accent: #b8481c;
+    --accent-soft: #f6e3d8;
+    --dark: #15152b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* Top nav */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,0.92); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar .wrap { display: flex; align-items: center; justify-content: space-between; height: 66px; gap: 20px; }
+  .logo { font-weight: 900; font-size: 1.25rem; letter-spacing: -0.02em; text-decoration: none; }
+  .logo span { color: var(--accent); }
+  .menu { display: flex; gap: 22px; font-size: 0.92rem; flex-wrap: wrap; }
+  .menu a { text-decoration: none; color: var(--muted); }
+  .menu a:hover { color: var(--ink); }
+  .hire {
+    text-decoration: none; background: #fff; border: 1px solid var(--ink);
+    padding: 8px 18px; border-radius: 999px; font-weight: 600; font-size: 0.88rem; white-space: nowrap;
+  }
+  .hire:hover { background: var(--ink); color: #fff; }
+
+  /* Hero */
+  .hero { padding: 80px 0 72px; }
+  .hero-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; }
+  .welcome { font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 12px; }
+  .welcome::before, .welcome::after { content: ""; width: 36px; height: 1px; background: var(--muted); }
+  .hero h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); font-weight: 900; letter-spacing: -0.03em; line-height: 1.02; margin: 18px 0 8px; text-transform: none; }
+  .typed { color: var(--accent); font-weight: 900; font-size: clamp(1.6rem, 3.6vw, 2.6rem); letter-spacing: -0.02em; min-height: 1.2em; }
+  .typed::after { content: "|"; margin-left: 4px; animation: blink 1s steps(2, start) infinite; }
+  @keyframes blink { to { visibility: hidden; } }
+  .hero p.lead { margin-top: 22px; color: #3c3c4c; max-width: 560px; font-size: 1.02rem; }
+  .actions { margin-top: 30px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 999px;
+    font-weight: 600; font-size: 0.95rem; text-decoration: none; border: 1px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer;
+  }
+  .btn-dark { background: var(--ink); color: #fff; }
+  .btn-dark:hover { background: #2b2b48; }
+  .btn-ghost:hover { background: var(--ink); color: #fff; }
+  .socials { margin-top: 26px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .socials a {
+    text-decoration: none; font-size: 0.85rem; padding: 7px 14px; border-radius: 999px;
+    background: var(--card); border: 1px solid var(--line); color: var(--ink);
+  }
+  .socials a:hover { border-color: var(--ink); }
+
+  .hero-card {
+    background: var(--dark); color: #f3f1ed; border-radius: 28px; padding: 34px;
+    box-shadow: 0 30px 60px rgba(19,19,42,0.15);
+  }
+  .hero-card .big { font-size: 3.6rem; font-weight: 900; letter-spacing: -0.04em; line-height: 1; color: #fff; }
+  .hero-card .big span { color: var(--accent); }
+  .hero-card .small { color: #b9b9c8; font-size: 0.92rem; margin-top: 6px; }
+  .hero-card .rows { margin-top: 24px; display: grid; gap: 12px; }
+  .hero-card .row {
+    display: flex; justify-content: space-between; gap: 12px; font-size: 0.92rem;
+    border-top: 1px solid #2c2c48; padding-top: 12px;
+  }
+  .hero-card .row b { color: #fff; font-weight: 600; }
+  .hero-card .row span { color: #b9b9c8; }
+
+  /* Sections */
+  section { padding: 84px 0; border-top: 1px solid var(--line); }
+  .sec-label { font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 10px; }
+  .sec-label b { color: var(--accent); font-weight: 800; }
+  .sec-title { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 900; letter-spacing: -0.03em; line-height: 1; text-transform: uppercase; margin: 14px 0 0; }
+  .sec-sub { color: var(--muted); margin-top: 14px; max-width: 620px; }
+
+  .about-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 40px; margin-top: 40px; align-items: start; }
+  .about-badge {
+    background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 30px;
+    box-shadow: 0 18px 40px rgba(19,19,42,0.06);
+  }
+  .about-badge .mono {
+    width: 120px; height: 120px; border-radius: 22px; background: var(--ink); color: #fff;
+    display: flex; align-items: center; justify-content: center; font-size: 2.6rem; font-weight: 900;
+  }
+  .about-badge .mono span { color: var(--accent); }
+  .about-badge h3 { margin-top: 18px; font-size: 1.2rem; }
+  .about-badge p { color: var(--muted); font-size: 0.94rem; }
+  .about-text h3 { font-size: 1.8rem; font-weight: 900; letter-spacing: -0.02em; color: var(--accent); }
+  .about-text p { margin-top: 14px; font-size: 1.02rem; color: #3a3a4c; }
+  .about-text p + p { margin-top: 12px; }
+
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 40px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 40px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 26px;
+    box-shadow: 0 12px 30px rgba(19,19,42,0.04);
+  }
+  .card .meta { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); display: flex; justify-content: space-between; gap: 10px; }
+  .card .pill { background: var(--accent-soft); color: #a33d14; padding: 3px 10px; border-radius: 999px; font-weight: 700; font-size: 0.72rem; }
+  .card h3 { font-size: 1.2rem; margin-top: 14px; letter-spacing: -0.01em; line-height: 1.25; }
+  .card .sub { color: var(--accent); font-weight: 700; font-size: 0.86rem; margin-top: 4px; }
+  .card p, .card li { color: #3a3a4c; font-size: 0.94rem; }
+  .card ul { padding-left: 18px; margin-top: 10px; }
+  .card li + li { margin-top: 6px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .chip { font-size: 0.82rem; padding: 6px 12px; border-radius: 999px; background: #f6f5f1; border: 1px solid var(--line); }
+
+  .skill-card h3 { font-size: 1.05rem; }
+  .step-num { font-size: 0.8rem; font-weight: 800; color: var(--accent); letter-spacing: 0.12em; }
+  .step-card { position: relative; }
+  .step-card h3 { font-size: 1.4rem; font-weight: 900; text-transform: uppercase; letter-spacing: -0.01em; }
+
+  .timeline { margin-top: 40px; display: grid; gap: 18px; }
+  .job-row { display: grid; grid-template-columns: 220px 1fr; gap: 26px; align-items: start; }
+  .job-when { font-size: 0.88rem; color: var(--muted); padding-top: 26px; }
+  .job-when b { display: block; color: var(--ink); font-size: 1rem; }
+
+  /* Projects */
+  .project { cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease; display: flex; flex-direction: column; gap: 0; padding: 0; overflow: hidden; }
+  .project:hover { transform: translateY(-4px); box-shadow: 0 24px 40px rgba(19,19,42,0.12); }
+  .project:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .thumb { height: 180px; background: #e9e6df; overflow: hidden; border-bottom: 1px solid var(--line); }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .thumb.term { background: #141414; color: #d8f5d0; font-family: ui-monospace, Menlo, monospace; font-size: 0.8rem; padding: 18px; line-height: 1.75; }
+  .thumb.term div.dim { color: #8a8a8a; }
+  .project-body { padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .project-body h3 { font-size: 1.25rem; }
+  .project-body p { color: #3a3a4c; font-size: 0.94rem; }
+  .project-body .more { margin-top: auto; padding-top: 10px; color: var(--accent); font-weight: 700; font-size: 0.92rem; }
+
+  .contact-wrap {
+    background: var(--dark); color: #f3f1ed; border-radius: 32px; padding: 60px 48px;
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 36px; align-items: center;
+  }
+  .contact-wrap h2 { font-size: clamp(2rem, 4.5vw, 3.2rem); font-weight: 900; letter-spacing: -0.03em; line-height: 1.02; text-transform: uppercase; }
+  .contact-wrap h2 span { color: var(--accent); }
+  .contact-wrap p { color: #b9b9c8; margin-top: 16px; max-width: 480px; }
+  .contact-list { display: grid; gap: 12px; }
+  .contact-list a {
+    display: block; text-decoration: none; background: #22223a; border: 1px solid #32324e;
+    border-radius: 16px; padding: 16px 18px; color: #fff;
+  }
+  .contact-list a:hover { border-color: var(--accent); }
+  .contact-list small { display: block; color: #9a9ab0; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; }
+  .contact-list span { font-weight: 600; }
+
+  footer { padding: 34px 0 48px; font-size: 0.88rem; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+  /* Modal */
+  .modal {
+    position: fixed; inset: 0; background: rgba(15, 15, 25, 0.7);
+    display: none; align-items: center; justify-content: center; padding: 20px; z-index: 100;
+  }
+  .modal.open { display: flex; }
+  .modal-box {
+    background: #fff; border-radius: 24px; width: min(1000px, 100%); max-height: 92vh;
+    overflow: auto; padding: 28px; position: relative;
+  }
+  .modal-close {
+    position: absolute; top: 16px; right: 16px; width: 40px; height: 40px; border-radius: 50%;
+    border: 1px solid var(--line); background: #fff; font-size: 1.2rem; cursor: pointer;
+  }
+  .modal-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 28px; align-items: start; }
+  .modal h3 { font-size: 1.9rem; letter-spacing: -0.03em; line-height: 1.1; margin: 10px 0 12px; font-weight: 900; }
+  .modal h4 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin: 18px 0 6px; }
+  .modal p, .modal li { font-size: 0.97rem; color: #3a3a4c; }
+  .modal ul { padding-left: 18px; }
+  .links { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.94rem; font-weight: 600; }
+  .links a { text-decoration: none; border-bottom: 2px solid currentColor; }
+  .preview {
+    border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #fafafa;
+    height: 440px; display: flex; flex-direction: column;
+  }
+  .preview-empty {
+    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 24px; color: var(--muted); gap: 10px;
+  }
+  .tag-modal { display: inline-block; font-size: 0.78rem; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: var(--accent-soft); color: #a33d14; }
+
+  @media (max-width: 900px) {
+    .hero-grid, .about-grid, .contact-wrap, .modal-grid { grid-template-columns: 1fr; }
+    .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .job-row { grid-template-columns: 1fr; gap: 6px; }
+    .job-when { padding-top: 0; }
+    .menu { display: none; }
+  }
+  @media (max-width: 600px) {
+    .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .contact-wrap { padding: 36px 24px; }
+    .preview { height: 340px; }
+    .hero { padding: 56px 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <a class="logo" href="#home">PRANAV<span>.</span></a>
+    <nav class="menu">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#process">Process</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="hire" href="#contact">Hire Me</a>
+  </div>
+</div>
+
+<!-- 1. Home -->
+<header class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="welcome">Welcome</div>
+      <h1>Hi, I'm Pranav Rowthri,</h1>
+      <div class="typed" id="typed">AI Developer</div>
+      <p class="lead">Final-year Computer Science and Business Systems student in Chennai. I build GenAI applications end to end in Python, and full-stack web products with React, Next.js and FastAPI.</p>
+      <div class="actions">
+        <a class="btn btn-dark" href="#projects">View My Work &rarr;</a>
+        <a class="btn btn-ghost" href="#contact">Contact Me</a>
+      </div>
+      <div class="socials">
+        <a href="https://github.com/pranavmani0808" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/pranav-rowthri" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:pranavrowthri0808@gmail.com">Email</a>
+      </div>
+    </div>
+    <aside class="hero-card">
+      <div class="big">3<span>+</span></div>
+      <div class="small">Products built and shipped</div>
+      <div class="rows">
+        <div class="row"><span>Based in</span><b>Chennai, India</b></div>
+        <div class="row"><span>Graduating</span><b>2027</b></div>
+        <div class="row"><span>Focus</span><b>GenAI, RAG, full-stack</b></div>
+        <div class="row"><span>Open to</span><b>AI and full-stack roles</b></div>
+      </div>
+    </aside>
+  </div>
+</header>
+
+<!-- 2. About -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-label"><b>01 / 08</b> About</div>
+    <h2 class="sec-title">Who I am</h2>
+    <div class="about-grid">
+      <div class="about-badge">
+        <div class="mono">P<span>R</span></div>
+        <h3>Pranav Rowthri</h3>
+        <p>AI Developer and student at Rajalakshmi Engineering College, Chennai.</p>
+      </div>
+      <div class="about-text">
+        <h3>Hello!</h3>
+        <p>I build GenAI applications end to end in Python. My best-known work is a retrieval-augmented generation search engine that embeds content into a Qdrant vector database and answers questions from the sources it retrieves.</p>
+        <p>I like taking an idea to a working product quickly. I design the data and API first, package the services with Docker, and deploy the frontend to Vercel, so the whole stack runs the same locally and in the cloud.</p>
+        <p>I am looking to join a team as an AI Developer, where I can take GenAI solutions from idea to MVP and grow within an Agile and Scrum team.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Skills -->
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-label"><b>02 / 08</b> Skills</div>
+    <h2 class="sec-title">My skillset</h2>
+    <p class="sec-sub">The languages, frameworks and tools I use day to day.</p>
+    <div class="grid-3">
+      <div class="card skill-card">
+        <div class="meta"><span>Languages</span></div>
+        <h3>Programming</h3>
+        <div class="chips">
+          <span class="chip">Python</span><span class="chip">JavaScript (ES6+)</span><span class="chip">TypeScript</span><span class="chip">SQL</span><span class="chip">HTML5</span><span class="chip">CSS3</span>
+        </div>
+      </div>
+      <div class="card skill-card">
+        <div class="meta"><span>GenAI and NLP</span></div>
+        <h3>RAG and LLMs</h3>
+        <div class="chips">
+          <span class="chip">Retrieval-augmented generation</span><span class="chip">Embeddings</span><span class="chip">Semantic search</span><span class="chip">Qdrant</span><span class="chip">LLM APIs</span><span class="chip">Document chunking</span>
+        </div>
+      </div>
+      <div class="card skill-card">
+        <div class="meta"><span>Backend</span></div>
+        <h3>APIs and services</h3>
+        <div class="chips">
+          <span class="chip">FastAPI</span><span class="chip">REST APIs</span><span class="chip">Celery</span><span class="chip">Redis</span><span class="chip">PostgreSQL</span>
+        </div>
+      </div>
+      <div class="card skill-card">
+        <div class="meta"><span>Frontend</span></div>
+        <h3>Interfaces</h3>
+        <div class="chips">
+          <span class="chip">React.js</span><span class="chip">Next.js</span><span class="chip">Tailwind CSS</span>
+        </div>
+      </div>
+      <div class="card skill-card">
+        <div class="meta"><span>Cloud and DevOps</span></div>
+        <h3>Shipping</h3>
+        <div class="chips">
+          <span class="chip">Docker</span><span class="chip">Docker Compose</span><span class="chip">Vercel</span><span class="chip">Git</span><span class="chip">GitHub</span>
+        </div>
+      </div>
+      <div class="card skill-card">
+        <div class="meta"><span>Data engineering</span></div>
+        <h3>Pipelines</h3>
+        <div class="chips">
+          <span class="chip">Scrapy</span><span class="chip">BeautifulSoup</span><span class="chip">Data cleaning</span><span class="chip">Preprocessing</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Process -->
+<section id="process">
+  <div class="wrap">
+    <div class="sec-label"><b>03 / 08</b> Process</div>
+    <h2 class="sec-title">How I build</h2>
+    <p class="sec-sub">From an idea to a working MVP, in four stages.</p>
+    <div class="grid-4">
+      <div class="card step-card">
+        <div class="step-num">STAGE 01</div>
+        <h3>Understand</h3>
+        <p>I start with the problem and the data it depends on, then agree on what the first working version must do.</p>
+      </div>
+      <div class="card step-card">
+        <div class="step-num">STAGE 02</div>
+        <h3>Design</h3>
+        <p>I model the data and the API before the interface, so the frontend has a clear contract to build against.</p>
+      </div>
+      <div class="card step-card">
+        <div class="step-num">STAGE 03</div>
+        <h3>Build</h3>
+        <p>I build FastAPI services and React or Next.js screens, and package the services with Docker.</p>
+      </div>
+      <div class="card step-card">
+        <div class="step-num">STAGE 04</div>
+        <h3>Refine</h3>
+        <p>I test the result, deploy it, and tighten the details that make it easier to use.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Experience -->
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-label"><b>04 / 08</b> Experience</div>
+    <h2 class="sec-title">Where I have worked</h2>
+    <div class="timeline">
+      <div class="job-row">
+        <div class="job-when"><b>Jun 2026</b>Web Scraping Intern · Zumi</div>
+        <div class="card">
+          <div class="meta"><span>Internship</span><span class="pill">Data engineering</span></div>
+          <h3>Data Engineering for AI Visibility</h3>
+          <ul>
+            <li>Built Python data pipelines with Scrapy and BeautifulSoup to collect AEO, GEO and AI-visibility data, delivering 10,000+ records.</li>
+            <li>Cut manual research time by about 50% by automating answer-engine and brand-visibility lookups into repeatable workflows.</li>
+            <li>Cleaned and normalized data from inconsistent page layouts, and handled pagination and rate limits.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="job-row">
+        <div class="job-when"><b>Self-employed</b>Chennai</div>
+        <div class="card">
+          <div class="meta"><span>Freelance</span><span class="pill">Web development</span></div>
+          <h3>Freelance Web Developer</h3>
+          <ul>
+            <li>Run a freelance web development practice serving local businesses in Chennai.</li>
+            <li>Plan, build and launch websites, covering requirements, design and deployment.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Education -->
+<section id="education">
+  <div class="wrap">
+    <div class="sec-label"><b>05 / 08</b> Education</div>
+    <h2 class="sec-title">Learning journey</h2>
+    <div class="grid-3">
+      <div class="card">
+        <div class="meta"><span>2023 – 2027</span><span class="pill">Degree</span></div>
+        <h3>B.Tech, Computer Science and Business Systems</h3>
+        <p class="sub" style="color:var(--accent);font-weight:700;font-size:0.9rem;margin-top:6px;">Rajalakshmi Engineering College, Chennai</p>
+        <p style="margin-top:10px;">GPA: 7.15 / 10</p>
+      </div>
+      <div class="card">
+        <div class="meta"><span>2024 – Present</span><span class="pill">Training</span></div>
+        <h3>NxtWave CCBP 4.0: Full-Stack Web Development</h3>
+        <p style="margin-top:10px;">Hands-on projects in JavaScript and responsive web apps, Git and GitHub workflows, and bi-weekly DSA coding contests.</p>
+      </div>
+      <div class="card">
+        <div class="meta"><span>Languages</span><span class="pill">Spoken</span></div>
+        <h3>English and Tamil</h3>
+        <p style="margin-top:10px;">English (professional), Tamil (native).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Ways of working -->
+<section id="ways">
+  <div class="wrap">
+    <div class="sec-label"><b>06 / 08</b> Ways of working</div>
+    <h2 class="sec-title">How I work with a team</h2>
+    <div class="grid-3">
+      <div class="card">
+        <div class="meta"><span>Process</span></div>
+        <h3>Agile and Scrum</h3>
+        <p>Working in short cycles, and keen to grow in an Agile or Scrum team.</p>
+      </div>
+      <div class="card">
+        <div class="meta"><span>Speed</span></div>
+        <h3>Rapid prototyping</h3>
+        <p>Taking an idea to a working MVP quickly, then improving it with real feedback.</p>
+      </div>
+      <div class="card">
+        <div class="meta"><span>Quality</span></div>
+        <h3>Reliable data</h3>
+        <p>Cleaning and normalizing inconsistent inputs, so the analysis built on top is trustworthy.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Projects -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-label"><b>07 / 08</b> Projects</div>
+    <h2 class="sec-title">Selected work</h2>
+    <p class="sec-sub">Click a project to see why I built it, how it is useful, and its home page.</p>
+    <div class="grid-3">
+      <article class="card project" data-project="explorertn" tabindex="0" role="button">
+        <div class="thumb"><img src="explorertn-home.png" alt="ExplorerTN home page"></div>
+        <div class="project-body">
+          <span class="tag-modal">Travel discovery platform</span>
+          <h3>ExplorerTN</h3>
+          <p>A travel discovery platform with a public site and two companion apps for operations and events.</p>
+          <div class="more">View details &rarr;</div>
+        </div>
+      </article>
+      <article class="card project" data-project="chargemate" tabindex="0" role="button">
+        <div class="thumb"><img src="chargemate-home.png" alt="ChargeMate home page"></div>
+        <div class="project-body">
+          <span class="tag-modal">EV charging</span>
+          <h3>ChargeMate</h3>
+          <p>EV charging discovery and route planning, to help drivers find stations along a journey.</p>
+          <div class="more">View details &rarr;</div>
+        </div>
+      </article>
+      <article class="card project" data-project="webcrawl" tabindex="0" role="button">
+        <div class="thumb term">
+          <div>$ crawl --start https://example.com</div>
+          <div class="dim">fetching page 1 ... ok</div>
+          <div class="dim">following links ...</div>
+          <div>extracted 24 records</div>
+        </div>
+        <div class="project-body">
+          <span class="tag-modal">Web crawling</span>
+          <h3>Web Crawl</h3>
+          <p>A web crawler for collecting data from websites without copying it by hand.</p>
+          <div class="more">View details &rarr;</div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Contact -->
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-label"><b>08 / 08</b> Contact</div>
+    <div class="contact-wrap" style="margin-top:30px;">
+      <div>
+        <h2>Let's build <span>something</span> together.</h2>
+        <p>I am open to AI Developer and full-stack roles, and I take on freelance web projects for local businesses.</p>
+      </div>
+      <div class="contact-list">
+        <a href="mailto:pranavrowthri0808@gmail.com"><small>Email</small><span>pranavrowthri0808@gmail.com</span></a>
+        <a href="tel:+917806835390"><small>Phone</small><span>+91 78068 35390</span></a>
+        <a href="https://www.linkedin.com/in/pranav-rowthri" target="_blank" rel="noopener"><small>LinkedIn</small><span>linkedin.com/in/pranav-rowthri</span></a>
+        <a href="https://github.com/pranavmani0808" target="_blank" rel="noopener"><small>GitHub</small><span>github.com/pranavmani0808</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:0 24px;">
+    <span>Pranav Rowthri · Chennai, Tamil Nadu</span>
+    <span>© 2026</span>
+  </div>
+</footer>
+
+<!-- Project detail modal -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-box">
+    <button class="modal-close" id="modal-close" aria-label="Close">&times;</button>
+    <div class="modal-grid">
+      <div>
+        <span class="tag-modal" id="modal-tag"></span>
+        <h3 id="modal-title"></h3>
+        <h4>Why I built it</h4>
+        <p id="modal-why"></p>
+        <h4>How it is useful</h4>
+        <ul id="modal-how"></ul>
+        <h4>Links</h4>
+        <div class="links" id="modal-links"></div>
+      </div>
+      <div class="preview" id="modal-preview"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  // Typing effect for the hero line
+  var words = ["AI Developer", "Full-Stack Developer", "GenAI Builder"];
+  var el = document.getElementById("typed");
+  var w = 0, c = 0, deleting = false;
+  function tick() {
+    var word = words[w];
+    el.textContent = word.slice(0, c);
+    if (!deleting && c < word.length) { c++; setTimeout(tick, 90); }
+    else if (!deleting) { deleting = true; setTimeout(tick, 1400); }
+    else if (c > 0) { c--; setTimeout(tick, 45); }
+    else { deleting = false; w = (w + 1) % words.length; setTimeout(tick, 300); }
+  }
+  tick();
+
+  var projects = {
+    explorertn: {
+      tag: "Travel discovery platform",
+      title: "ExplorerTN",
+      why: "I built ExplorerTN to give travellers one place to discover destinations, and to give the team behind it proper tools to run the platform and its events.",
+      how: [
+        "Visitors can browse and discover places to visit.",
+        "The ExploreTN Admin app lets staff manage the platform's operations.",
+        "The ExploreTN Event portal lets hosts run events and festivals on the platform."
+      ],
+      live: "https://explore-tn-ochre.vercel.app",
+      image: "explorertn-home.png",
+      repo: "https://github.com/pranavmani0808/EXPLORE-TN"
+    },
+    chargemate: {
+      tag: "EV charging",
+      title: "ChargeMate",
+      why: "EV drivers often have to check several sources to find a charger and plan a trip around it. I built ChargeMate to bring charger discovery and route planning into one place.",
+      how: [
+        "Drivers can find EV charging stations.",
+        "Route planning helps drivers plan a journey around charging stops.",
+        "The project is currently at the visual preview stage."
+      ],
+      live: "https://charge-mate-three.vercel.app",
+      image: "chargemate-home.png",
+      repo: "https://github.com/pranavmani0808/Charge-Mate"
+    },
+    webcrawl: {
+      tag: "Web crawling",
+      title: "Web Crawl",
+      why: "I built Web Crawl to collect information from websites automatically, instead of gathering it by hand one page at a time.",
+      how: [
+        "Collects data from many pages without manual copying.",
+        "Useful for research, price tracking and building datasets."
+      ],
+      live: "",
+      repo: "https://github.com/pranavmani0808/WEB-CRAWL"
+    }
+  };
+
+  var modal = document.getElementById("modal");
+  var preview = document.getElementById("modal-preview");
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function openProject(key) {
+    var p = projects[key];
+    if (!p) return;
+    document.getElementById("modal-tag").textContent = p.tag;
+    document.getElementById("modal-title").textContent = p.title;
+    document.getElementById("modal-why").textContent = p.why;
+    document.getElementById("modal-how").innerHTML = p.how.map(function (h) { return "<li>" + esc(h) + "</li>"; }).join("");
+
+    var links = [];
+    if (p.live) links.push('<a href="' + esc(p.live) + '" target="_blank" rel="noopener">Live site</a>');
+    links.push('<a href="' + esc(p.repo) + '" target="_blank" rel="noopener">Source code</a>');
+    document.getElementById("modal-links").innerHTML = links.join("");
+
+    if (p.image) {
+      preview.innerHTML = '<a href="' + esc(p.live) + '" target="_blank" rel="noopener" style="display:block;flex:1;overflow:hidden;"><img src="' + esc(p.image) + '" alt="' + esc(p.title) + ' home page. Click to open the live site." style="width:100%;height:100%;object-fit:cover;object-position:top;display:block;"></a>';
+    } else preview.innerHTML = p.live
+      ? '<div class="preview-empty"><b>' + esc(p.title) + ' home page</b><span>The live home page opens in a new tab.</span><a class="btn btn-dark" href="' + esc(p.live) + '" target="_blank" rel="noopener">Open home page &rarr;</a></div>'
+      : '<div class="preview-empty"><b>No home page yet</b><span>This project is available on GitHub. See the source code link.</span></div>';
+
+    modal.classList.add("open");
+    document.getElementById("modal-close").focus();
+  }
+
+  function closeModal() {
+    modal.classList.remove("open");
+    preview.innerHTML = "";
+  }
+
+  document.querySelectorAll("[data-project]").forEach(function (card) {
+    card.addEventListener("click", function () { openProject(card.getAttribute("data-project")); });
+    card.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openProject(card.getAttribute("data-project")); }
+    });
+  });
+
+  document.getElementById("modal-close").addEventListener("click", closeModal);
+  modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && modal.classList.contains("open")) closeModal(); });
+})();
+</script>
+</body>
+</html>
