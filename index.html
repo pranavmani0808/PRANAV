@@ -147,6 +147,30 @@
   .project-body p { color: #3a3a4c; font-size: 0.94rem; }
   .project-body .more { margin-top: auto; padding-top: 10px; color: var(--accent); font-weight: 700; font-size: 0.92rem; }
 
+  /* GitHub activity */
+  .gh-block { margin-top: 56px; }
+  .gh-block h3 { font-size: 1.4rem; font-weight: 900; text-transform: uppercase; letter-spacing: -0.01em; margin-bottom: 18px; }
+  .gh-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .gh-card {
+    background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 18px;
+    transform-style: preserve-3d; transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex; align-items: center; justify-content: center; min-height: 150px;
+  }
+  .gh-card:hover { transform: translateY(-4px) rotateX(3deg) rotateY(-3deg); box-shadow: 0 24px 40px rgba(19,19,42,0.12); }
+  .gh-card img { max-width: 100%; height: auto; display: block; }
+  .gh-card.wide { grid-column: 1 / -1; }
+  .gh-repos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 20px; }
+  .gh-repos a {
+    display: block; text-decoration: none; color: var(--ink); background: #fff; border: 1px solid var(--line);
+    border-radius: 16px; padding: 14px 16px; font-weight: 700; font-size: 0.92rem; transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  .gh-repos a:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .gh-repos small { display: block; color: var(--muted); font-weight: 500; font-size: 0.8rem; margin-top: 4px; }
+  @media (max-width: 900px) {
+    .gh-stats { grid-template-columns: 1fr; }
+    .gh-repos { grid-template-columns: 1fr 1fr; }
+  }
+
   .contact-wrap {
     background: var(--dark); color: #f3f1ed; border-radius: 32px; padding: 60px 48px;
     display: grid; grid-template-columns: 1.2fr 1fr; gap: 36px; align-items: center;
@@ -490,6 +514,30 @@
           <div class="more">View details &rarr;</div>
         </div>
       </article>
+    </div>
+
+    <div class="gh-block">
+      <div class="sec-label"><b>GitHub</b> Open source activity</div>
+      <h3>Contributions on GitHub</h3>
+      <div class="gh-stats">
+        <div class="gh-card wide">
+          <img src="https://ghchart.rshah.org/070b06b8a3a5c5/pranavmani0808" alt="GitHub contribution graph for pranavmani0808" loading="lazy">
+        </div>
+        <div class="gh-card">
+          <img src="https://github-readme-stats.vercel.app/api?username=pranavmani0808&show_icons=true&theme=transparent&hide_border=true" alt="GitHub stats for pranavmani0808" loading="lazy">
+        </div>
+        <div class="gh-card">
+          <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=pranavmani0808&layout=compact&theme=transparent&hide_border=true" alt="Most used languages on GitHub" loading="lazy">
+        </div>
+      </div>
+      <div class="gh-repos">
+        <a href="https://github.com/pranavmani0808/EXPLORE-TN" target="_blank" rel="noopener">EXPLORE-TN<small>TypeScript</small></a>
+        <a href="https://github.com/pranavmani0808/Explore-tn-Admin" target="_blank" rel="noopener">Explore-tn-Admin<small>TypeScript</small></a>
+        <a href="https://github.com/pranavmani0808/Explore-tn-Event" target="_blank" rel="noopener">Explore-tn-Event<small>TypeScript</small></a>
+        <a href="https://github.com/pranavmani0808/Charge-Mate" target="_blank" rel="noopener">Charge-Mate<small>TypeScript</small></a>
+        <a href="https://github.com/pranavmani0808/WEB-CRAWL" target="_blank" rel="noopener">WEB-CRAWL<small>TypeScript</small></a>
+        <a href="https://github.com/pranavmani0808/PRANAV" target="_blank" rel="noopener">PRANAV<small>HTML</small></a>
+      </div>
     </div>
   </div>
 </section>
